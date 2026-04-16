@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Mary 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Start screen */
+#start {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Main */
+#main {
+  display: none;
+  padding-top: 50px;
+}
+
+h1 {
+  font-size: 45px;
+  color: white;
+  text-shadow: 0 0 20px white;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 30px white; }
+}
+
+/* Typing message */
+#message {
+  font-size: 20px;
+  margin: 20px;
+  color: #ccc;
+}
+
+/* Slideshow */
+img {
+  width: 240px;
+  border-radius: 15px;
+  margin: 10px;
+  display: none;
+  box-shadow: 0 0 20px white;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-10vh); }
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <h2>🎁 Mary… tap to open your surprise 🎁</h2>
+  <button onclick="start()">Open</button>
+</div>
+
+<div id="main">
+  <h1>Happy Birthday Mary 🖤</h1>
+  <div id="message"></div>
+
+  <!-- Your Photos -->
+  <img src="C:\Users\User\Desktop\Documents\1.jpg.jpeg">
+  <img src="C:\Users\User\Desktop\Documents\2.jpg.jpeg">
+  <img src="C:\Users\User\Desktop\Documents\3.jpg.jpeg"s>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+let text = "Mary, you are not just my sister… you are my headache and my heart, my strength, and my happiness 🖤 I am so lucky to have you in my life. Happy Birthday Mary Noor 🎂";
+
+let i = 0;
+
+function typeText() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;s
+    setTimeout(typeText, 50);
+  }
+}
+
+function start() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("main").style.display = "block";
+
+  document.getElementById("music").play();
+  typeText();
+  slideshow();
+  hearts();
+  confetti();
+}
+
+/* Slideshow */
+function slideshow() {
+  let imgs = document.querySelectorAll("img");
+  let i = 0;
+
+  setInterval(() => {
+    imgs.forEach(img => img.style.display = "none");
+    imgs[i].style.display = "block";
+    i = (i + 1) % imgs.length;
+  }, 2000);
+}
+
+/* Hearts */
+function hearts() {
+  setInterval(() => {
+    let h = document.createElement("div");
+    h.innerHTML = "🖤";
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = Math.random() * 25 + "px";
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 6000);
+  }, 300);
+}
+
+/* Confetti */
+function confetti() {
+  let colors = ["white","gray","silver"];
+
+  setInterval(() => {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    document.body.appendChild(c);
+
+    setTimeout(() => c.remove(), 3000);
+  }, 120);
+}
+</script>
+
+</body>
+</html>
